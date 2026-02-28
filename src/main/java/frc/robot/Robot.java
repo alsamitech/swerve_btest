@@ -36,7 +36,7 @@ public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
 
   private final Telemetry logger;
-      private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
+      private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond)*0.7; // kSpeedAt12Volts desired top speed
     private double MaxAngularRate = RotationsPerSecond.of(0.75).in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
    /* Setting up bindings for necessary control of the swerve drive platform */
     private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
@@ -48,7 +48,9 @@ public class Robot extends TimedRobot {
 
     private final CommandXboxController joystick = new CommandXboxController(0);
 
-
+    private double scale(double v){
+        return Math.pow(v,2)*Math.signum(v);
+    }
 
 
     private void configureBindings() {
@@ -57,9 +59,9 @@ public class Robot extends TimedRobot {
         Swerve.get().setDefaultCommand(
             // Drivetrain will execute this command periodically
             Swerve.get().applyRequest(() ->
-                drive.withVelocityX(-joystick.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
-                    .withVelocityY(-joystick.getLeftX() * MaxSpeed) // Drive left with negative X (left)
-                    .withRotationalRate(-joystick.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
+                drive.withVelocityX(scale(-joystick.getLeftY() * MaxSpeed)) // Drive forward with negative Y (forward)
+                    .withVelocityY(scale(-joystick.getLeftX() * MaxSpeed)) // Drive left with negative X (left)
+                    .withRotationalRate(scale(-joystick.getRightX() * MaxAngularRate)) // Drive counterclockwise with negative X (left)
             )
         );
 
@@ -82,8 +84,8 @@ public class Robot extends TimedRobot {
     this.logger = new Telemetry(5);
     //Binds.DriverStation2026.bind();
     Alliance_Find alliance_finder = new Alliance_Find();
-    //configureBindings();
-    Binds.Controller.bind();
+    configureBindings();
+    //Binds.Controller.bind();
     Auto.initialize(
             new Auto.NamedCommand("Shoot", Shooter.get().Shoot(
         BotConstants.Shooter.velocityTable.get(DistanceFinder(Field.Alliance_Find.hub)),

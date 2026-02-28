@@ -34,7 +34,7 @@ public class Binds {
 		.withDriveRequestType(DriveRequestType.OpenLoopVoltage);
 	
     /* Setting up bindings for necessary control of the swerve drive platform */
-    private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
+    private static final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
             .withDeadband(5 * 0.1).withRotationalDeadband(3 * 0.1) // Add a 10% deadband
             .withDriveRequestType(DriveRequestType.OpenLoopVoltage); // Use open-loop control for drive motors
 			
@@ -78,18 +78,18 @@ public static final class Controller {
 	}	
 			
 	public static final void bind() {
-		Swerve.get().setDefaultCommand(Swerve.get().applyRequest(
+		/*Swerve.get().setDefaultCommand(Swerve.get().applyRequest(
 			() -> swerveFCDriveRequest
 			.withVelocityX(getDriveForward()*MaxSpeed)
 			.withVelocityY(getDriveRight()*MaxSpeed)
-			.withRotationalRate(getRotationClockwise()*3))); //Standard driving
-		    /*     Swerve.get().setDefaultCommand(
+			.withRotationalRate(getRotationClockwise()*3))); //Standard driving*/
+		         Swerve.get().setDefaultCommand(
             // Drivetrain will execute this command periodically
             Swerve.get().applyRequest(() ->
-                swerveFCDriveRequest.withVelocityX(-HumanControls.SingleXboxController.leftJoyY.getAsDouble()) // Drive forward with negative Y (forward)
-                    .withVelocityY(-HumanControls.SingleXboxController.leftJoyX.getAsDouble()) // Drive left with negative X (left)
-                    .withRotationalRate(HumanControls.SingleXboxController.rightJoyX.getAsDouble()) // Drive counterclockwise with negative X (left)
-            ));*/
+                Binds.drive.withVelocityX(-HumanControls.SingleXboxController.leftJoyY.getAsDouble()*MaxSpeed) // Drive forward with negative Y (forward)
+                    .withVelocityY(-HumanControls.SingleXboxController.leftJoyX.getAsDouble()*MaxSpeed) // Drive left with negative X (left)
+                    .withRotationalRate(HumanControls.SingleXboxController.rightJoyX.getAsDouble()*MaxSpeed) // Drive counterclockwise with negative X (left)
+            ));
         
 
 	HumanControls.SingleXboxController.X.whileTrue(new AutoAlign(hub)); //Auto align and rev

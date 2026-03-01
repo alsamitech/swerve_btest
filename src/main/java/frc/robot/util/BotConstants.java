@@ -131,8 +131,8 @@ public class BotConstants {
 
         static{
             //Tis where the config will go, too lazy to write it rn
-            cfg_Climber.Slot0.kP=1;
-            cfg_Climber.MotionMagic.MotionMagicAcceleration=100;
+            cfg_Climber.Slot0.kP=0.5;
+            cfg_Climber.MotionMagic.MotionMagicAcceleration=3;
             cfg_Climber.MotionMagic.MotionMagicCruiseVelocity=100;
 
         }

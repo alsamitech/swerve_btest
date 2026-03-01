@@ -78,6 +78,7 @@ public class Robot extends TimedRobot {
             point.withModuleDirection(new Rotation2d(-joystick.getLeftY(), -joystick.getLeftX()))
         ));
         joystick.x().whileTrue(new ZeroClimberCommand(Climber.get()));
+        joystick.y().whileTrue(Climber.get().doExtend());
 
 
         Swerve.get().registerTelemetry(logger::telemeterize);

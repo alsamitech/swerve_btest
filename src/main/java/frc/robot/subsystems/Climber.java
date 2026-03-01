@@ -51,13 +51,16 @@ public class Climber extends SubsystemBase {
 }
   public Command doExtend(){
   return run(()->{
-  mClimb.setControl(climberPosition.withPosition(.2)); // .2 chosen randomly
+  mClimb.setControl(climberPosition.withPosition(110)); // .2 chosen randomly
   });
   }
 
 
   public void setVelocity(double rps) {
     mClimb.setControl(climberVelocity.withVelocity(rps));
+}
+public void setVoltage(double voltage){
+  mClimb.setVoltage(voltage);
 }
 
 public void stop() {

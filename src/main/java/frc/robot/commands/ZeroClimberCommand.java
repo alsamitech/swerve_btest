@@ -6,8 +6,9 @@ import frc.robot.subsystems.Climber;
 public class ZeroClimberCommand extends Command {
 
     private final Climber mClimber;
-    private static final double STALL_CURRENT_THRESHOLD = 30.0; // amps — tune this!
-    private static final double ZERO_VELOCITY = -0.5;           // rps — toward hard stop
+    private static final double STALL_CURRENT_THRESHOLD = 5.0; // amps — tune this!
+    private static final double ZERO_VELOCITY = 6; 
+             // rps — toward hard stop
 
     private boolean mHitHardStop = false;
 
@@ -24,8 +25,8 @@ public class ZeroClimberCommand extends Command {
 
     @Override
     public void execute() {
-        mClimber.setVelocity(ZERO_VELOCITY); // drive toward hard stop slowly
-
+        //mClimber.setVelocity(ZERO_VELOCITY); // drive toward hard stop slowly
+        mClimber.setVoltage(3);
         double current = mClimber.getStatorCurrent();
         if (current > STALL_CURRENT_THRESHOLD) {
             mHitHardStop = true; // flag it — isFinished() will pick this up

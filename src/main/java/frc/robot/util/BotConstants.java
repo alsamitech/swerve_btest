@@ -122,10 +122,8 @@ public class BotConstants {
     }
 
     public static class Climber{
-        public static final int Climber_1_ID = 80;
-        public static final int Climber_2_ID = 90;
-        public static final TalonFXConfiguration cfg_Climber1 = new TalonFXConfiguration();
-        public static final TalonFXConfiguration cfg_Climber2 = new TalonFXConfiguration();
+        public static final int Climber_ID = 30;
+        public static final TalonFXConfiguration cfg_Climber = new TalonFXConfiguration();
         public static final double gearRatio = 1;
         public static final double chainLength = .5; // in meters
         public static final double sproketRadius = .253; // in meters
@@ -133,6 +131,10 @@ public class BotConstants {
 
         static{
             //Tis where the config will go, too lazy to write it rn
+            cfg_Climber.Slot0.kP=1;
+            cfg_Climber.MotionMagic.MotionMagicAcceleration=100;
+            cfg_Climber.MotionMagic.MotionMagicCruiseVelocity=100;
+
         }
     
 

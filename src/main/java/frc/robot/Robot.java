@@ -30,6 +30,7 @@ import frc.robot.subsystems.Swerve;
 import frc.robot.util.BotConstants;
 import frc.robot.util.Field;
 import frc.robot.TunerConstants;
+import frc.robot.commands.ZeroClimberCommand;
 import frc.robot.util.Field.Alliance_Find;
 
 public class Robot extends TimedRobot {
@@ -76,6 +77,7 @@ public class Robot extends TimedRobot {
         joystick.b().whileTrue(Swerve.get().applyRequest(() ->
             point.withModuleDirection(new Rotation2d(-joystick.getLeftY(), -joystick.getLeftX()))
         ));
+        joystick.x().whileTrue(new ZeroClimberCommand(Climber.get()));
 
 
         Swerve.get().registerTelemetry(logger::telemeterize);
